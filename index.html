@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Welcome to Amanda the Adventurer</title>
+
+  
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Press Start 2P', cursive;
+      letter-spacing: 2px;
+      background-color: black;
+      color: white;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: #00ffcc;
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: red;
+      text-shadow: 0 0 5px red;
+    }
+
+    h3, h4 {
+      margin-bottom: 20px;
+    }
+
+    
+    @keyframes blink {
+      0% { opacity: 1; }
+      50% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    .start {
+      animation: blink 1.2s infinite;
+      color: red;
+    }
+
+    
+    @keyframes flicker {
+      0% { opacity: 1; }
+      10% { opacity: 0.7; }
+      20% { opacity: 1; }
+      30% { opacity: 0.5; }
+      40% { opacity: 1; }
+      100% { opacity: 1; }
+    }
+
+    .flicker {
+      animation: flicker 3s infinite;
+    }
+
+    @keyframes shake {
+      0% { transform: translate(0); }
+      25% { transform: translate(-2px, 2px); }
+      50% { transform: translate(2px, -2px); }
+      75% { transform: translate(-2px, -2px); }
+      100% { transform: translate(0); }
+    }
+
+    .shake {
+      animation: shake 0.2s;
+    }
+
+    .static {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      background: url("https://i.imgur.com/8KZtG9N.png");
+      opacity: 0.05;
+      z-index: 998;
+      animation: staticMove 0.2s steps(2) infinite;
+    }
+
+    @keyframes staticMove {
+      0% { background-position: 0 0; }
+      100% { background-position: 100% 100%; }
+    }
+
+   
+    .glitch {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      background: rgba(255, 0, 0, 0.06);
+      opacity: 0;
+      z-index: 999;
+    }
+
+    @keyframes glitchFlash {
+      0% { opacity: 0; }
+      20% { opacity: 0.8; }
+      40% { opacity: 0; }
+      100% { opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2 class="flicker" style="color:red;">⚠ THIS CARTOON IS NOT SAFE ⚠</h2>
+
+  <h4>Hey there welcome to Amanda the Adventurer!</h4>
+
+  <h4>Today we are going to talk about the dark secrets and lore hidden behind this simple looking cartoon</h4>
+
+
+  <h3>There are 6 major topics that I will be covering on this page</h3>
+
+ 
+  <h3><a href="Game1_The_Attic.html">Game 1: The Attic</a></h3>
+  <h3><a href="Game2_The_Library.html">Game 2: The Library</a></h3>
+  <h3><a href="Game3_Hameln_facility.html">Game 3: Hameln Facility</a></h3>
+   <h3><a href="part1_characterlore.html">Part 1: Character Lore</a></h3>
+  <h3><a href="part2_characterlore.html">Part 2: Character Lore</a></h3>
+    <h3><a href="hameln_entertainement.html">Hameln Entertainment</a></h3>
+
+  <h3>All this lore is found from different websites:</h3>
+  <h3><a href="https://amanda-the-adventurer.fandom.com/wiki/Amanda_the_Adventurer_Wiki">Amanda the Adventurer Wiki</a></h3>
+
+  <h5>Made by: Nikitha</h5>
+
+  
+  <div class="static"></div>
+  <div id="glitch" class="glitch"></div>
+
+  
+  <script>
+    
+    setInterval(() => {
+      const elements = document.querySelectorAll("h2, h3");
+      const el = elements[Math.floor(Math.random() * elements.length)];
+      el.classList.add("shake");
+      setTimeout(() => el.classList.remove("shake"), 200);
+    }, 3000);
+
+  
+    const glitch = document.getElementById("glitch");
+    setInterval(() => {
+      if (Math.random() < 0.25) {
+        glitch.style.animation = "glitchFlash 0.15s";
+        setTimeout(() => glitch.style.animation = "", 150);
+      }
+    }, 2000);
+
+    
+    const staticLayer = document.querySelector(".static");
+    setInterval(() => {
+      if (Math.random() < 0.2) {
+        staticLayer.style.opacity = "0.15";
+        setTimeout(() => staticLayer.style.opacity = "0.05", 200);
+      }
+    }, 3000);
+  </script>
+
+</body>
+</html>
